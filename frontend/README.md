@@ -1,16 +1,25 @@
-# React + Vite
+# Personal AI frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The React client provides the chat interface and long-term memory editor for
+the Personal AI Assistant. See the repository's root `README.md` for full
+backend, database, and environment setup.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```powershell
+npm install
+npm run dev
+```
 
-## React Compiler
+Vite proxies the API routes to `http://127.0.0.1:8000` during local
+development, so start the FastAPI backend before using the client.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Checks and production build
 
-## Expanding the Oxlint configuration
+```powershell
+npm run lint
+npm run build
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+For a separately deployed frontend, set `VITE_API_BASE_URL` to the backend's
+public URL before running the build. Do not include a trailing slash.
