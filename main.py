@@ -160,21 +160,22 @@ def chat_with_ai(prompt: UserPrompt, background_tasks: BackgroundTasks, db: Sess
             )
         
         # 4. EXECUTE (WITH RETRIES)
-        max_retries = 3
+        max_attempts = 3
         ai_text = None
         
-        for attempt in range(max_retries):
+        for attempt in range(max_attempts):
             try:
                 response = chat.send_message(message_for_model)
                 ai_text = response.text
                 break
             except Exception as e:
-                if "503" in str(e) or "429" in str(e):
-                    wait_time = 2 ** attempt
-                    print(f"Google API overloaded. Retrying in {wait_time} seconds...")
-                    time.sleep(wait_time)
-                else:
-                    raise e
+                if "503" not in str(e) and "429" not in str(e):
+                    raise
+                if attempt + 1 == max_attempts:
+                    break
+                wait_time = 2 ** attempt
+                print(f"Google API overloaded. Retrying in {wait_time} seconds...")
+                time.sleep(wait_time)
                     
         if not ai_text:
             return {"reply": "My AI brain is currently experiencing high traffic. Give me a moment and try again!"}
