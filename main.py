@@ -123,6 +123,9 @@ def delete_memory(memory_id: int, db: Session = Depends(get_db)):
 # Notice the new parameter: db: Session = Depends(get_db)
 @app.post("/chat")
 def chat_with_ai(prompt: UserPrompt, background_tasks: BackgroundTasks, db: Session = Depends(get_db)):
+    if not prompt.message.strip():
+        raise HTTPException(status_code=422, detail="Chat message cannot be empty.")
+
     try:
         # 1. RETRIEVE: load the latest conversation turns and personal memories.
         past_messages = (
