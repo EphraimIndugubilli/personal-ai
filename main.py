@@ -195,5 +195,7 @@ def chat_with_ai(prompt: UserPrompt, background_tasks: BackgroundTasks, db: Sess
         
         return {"reply": ai_text}
         
-    except Exception as e:
-        return {"error": str(e)}
+    except Exception:
+        raise HTTPException(
+            status_code=500, detail="Could not complete the chat request. Please try again."
+        ) from None
